@@ -1,17 +1,44 @@
 # Customer Win-Back Agent
 
-Set `GROQ_API_KEY` in `.env`, start the app, log in as admin and press **Start win-back run**.
-Flow: SQL picks customers idle 30+ days, the agent reads them with read-only tools and drafts or skips,
-an admin approves or rejects, and sending is only a log line.
+An AI agent that looks at inactive customers of a subscription company and drafts a win-back message, running on a job queue built with PostgreSQL. A human approves every message. All customer data is made up, and no real email is sent.
 
-1. `cp .env.example .env` and change the values.
-2. `docker compose up --build --scale worker=3`
-3. Dashboard: http://localhost:3000  Swagger: http://localhost:8080/swagger-ui.html
+**Stack:** Java 21, Spring Boot, PostgreSQL, React, Docker Compose, Groq API
 
-Tests: `mvn test` (queue behaviour only).
+## How it works
 
-Load test: use a fresh database (`docker compose down -v`, then start again), run `k6 run load/test.js`,
-wait for queue size 0, then:
-`docker compose exec -T db psql -U jobs -d jobs < load/results.sql`
+1. An admin starts a win-back run.
+2. SQL picks customers inactive for more than 30 days and skips "do not contact" ones.
+3. Each customer becomes one job.
+4. The agent reads the profile, activity and complaints with read-only tools, then drafts a message or skips.
+5. The admin approves or rejects the draft. "Sending" only writes a log line.
 
-Job types: email (pretend), sleep `{"ms":1000}`, fail. Handlers must be safe to repeat.
+## Job queue
+
+- Workers claim jobs with `FOR UPDATE SKIP LOCKED`.
+- Failed jobs are retried with exponential backoff. Jobs have a time limit.
+- Heartbeats detect crashed workers so their jobs can be retried (at-least-once).
+- Each tool result is saved, so a retried job can continue from the saved steps.
+- JWT login with roles, scheduling, priorities and idempotency keys.
+
+## Run it
+
+You need Docker and a free API key from console.groq.com.
+
+1. Copy `.env.example` to `.env`.
+2. Set `JWT_SECRET` (32+ characters), `ADMIN_EMAIL`, `ADMIN_PASSWORD` and `GROQ_API_KEY`. Never commit `.env`.
+3. Run `docker compose up --build`.
+4. Open http://localhost:3000, log in as admin and press **Start win-back run**.
+
+API docs: http://localhost:8080/swagger-ui.html
+
+The Groq free tier has request limits, so use one worker and avoid repeated runs.
+
+## Tests
+
+`mvn test` (needs Java 21, Maven and Docker). The tests cover the queue, not the agent.
+
+## Limitations
+
+- AI output can be wrong, which is why a human approves it.
+- Tool calls use a simple JSON format, not the API's built-in tool calling.
+- Sending is simulated.
