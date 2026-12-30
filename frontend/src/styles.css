@@ -1,0 +1,24 @@
+:root{--ink:#16263d;--mute:#5d6b80;--paper:#f3f6fa;--card:#fff;--line:#dbe2ec;--blue:#2456d6;--green:#17775a;--amber:#94600a;--red:#b3362f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 "Segoe UI",system-ui,sans-serif}
+main{max-width:880px;margin:auto;padding:24px 16px}
+h1{font-size:28px;margin:0}h2{font-size:19px;margin:0}
+header,.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+header p,.mute{color:var(--mute);margin:2px 0}
+button,input,select{font:inherit;border:1px solid var(--line);border-radius:6px;padding:8px 14px;background:var(--card);color:var(--ink)}
+button{cursor:pointer;font-weight:600}
+button.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+:focus-visible{outline:3px solid #8fb0ff;outline-offset:2px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:20px;margin-bottom:12px}
+.login{max-width:360px;margin:40px auto;display:grid;gap:10px}
+.counts{display:flex;gap:24px;flex-wrap:wrap;margin-bottom:12px}.counts b{font-size:22px;margin-right:6px}
+.draft{border-left:4px solid var(--line)}.draft.PENDING_APPROVAL{border-left-color:var(--amber)}.draft.SENT{border-left-color:var(--green)}.draft.REJECTED{border-left-color:var(--red)}
+.pill{font-size:13px;font-weight:600;border-radius:99px;padding:3px 10px;background:#e9eef5}
+.PENDING_APPROVAL .pill{background:#fdf0d5;color:var(--amber)}.SENT .pill{background:#dcf2e9;color:var(--green)}.REJECTED .pill{background:#fbe3e1;color:var(--red)}
+.mail{background:var(--paper);border-radius:8px;padding:12px 16px;white-space:pre-wrap;max-width:65ch}
+.steps{display:flex;flex-wrap:wrap;gap:6px 22px;padding:0;list-style:none;counter-reset:s;font-size:13px}
+.steps li{counter-increment:s}.steps li:before{content:counter(s);display:inline-block;width:20px;height:20px;border-radius:50%;background:var(--blue);color:#fff;text-align:center;margin-right:6px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:600}
+.error{color:var(--red)}

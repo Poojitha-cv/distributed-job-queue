@@ -1,0 +1,23 @@
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/jobs}
+    username: jobs
+    password: jobs
+  jpa:
+    hibernate.ddl-auto: validate
+    open-in-view: false
+  task.scheduling.pool.size: 2
+jwt.secret: ${JWT_SECRET:}
+admin:
+  email: ${ADMIN_EMAIL:}
+  password: ${ADMIN_PASSWORD:}
+worker:
+  enabled: ${WORKER_ENABLED:true}
+  threads: ${WORKER_THREADS:4}
+  backoff-seconds: 5
+  stale-seconds: 30
+  timeout-seconds: ${WORKER_TIMEOUT_SECONDS:120}
+groq:
+  api-key: ${GROQ_API_KEY:}
+  model: ${GROQ_MODEL:openai/gpt-oss-20b}
+agent.max-steps: 6
